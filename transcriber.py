@@ -57,9 +57,11 @@ def transcribe_audio(
 
     aai.settings.api_key = api_key
 
-    # Map friendly name to AssemblyAI speech_models list values
+    # Map friendly name to AssemblyAI speech_models list values.
+    # "best" uses universal-3-pro with universal-2 as a fallback so that
+    # languages not supported by universal-3-pro (e.g. Turkish) are handled.
     model_map = {
-        "best": ["universal-3-pro"],
+        "best": ["universal-3-pro", "universal-2"],
         "nano": ["universal-2"],
     }
     selected_models = model_map.get(speech_model, ["universal-3-pro"])

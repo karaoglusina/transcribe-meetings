@@ -1,6 +1,6 @@
 A simple web tool to transcribe voice memos with automatic speaker identification. Upload an audio file, and get a speaker-attributed transcript you can view in the browser or save as Markdown.
 
-![Screenshot of the Voice Memo Transcriber app interface](image.png)
+![Screenshot of the Meeting Transcriber app interface](image.png)
 
 Powered by [AssemblyAI](https://www.assemblyai.com/) for transcription and speaker diarization.
 

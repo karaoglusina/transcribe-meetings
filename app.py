@@ -120,4 +120,10 @@ def api_save():
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5001)
+    # HOST/PORT are set by meta/run_project.sh (defaults to localhost-only).
+    # Debug is OFF by default: the Werkzeug debugger is an RCE risk on any
+    # network-reachable interface. Set FLASK_DEBUG=1 for local dev only.
+    host = os.environ.get("HOST", "127.0.0.1")
+    port = int(os.environ.get("PORT", "5002"))
+    debug = os.environ.get("FLASK_DEBUG", "0") == "1"
+    app.run(host=host, port=port, debug=debug)
